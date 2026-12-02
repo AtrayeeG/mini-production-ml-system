@@ -10,6 +10,7 @@ pandas==3.0.5           # data tables
 pydantic==2.13.5        # input and output checks
 pytest==9.1.1           # automatic tests
 scikit-learn==1.9.1     # the encoder
+six==1.17.0             # needed by kaggle, which does not install it itself
 
 # Installed automatically by the main libraries.
 # Pinned too, so the setup is exactly the same on every computer.
