@@ -24,8 +24,8 @@ Final test window: 31 July to 15 August 2017 (28,512 rows, used only once).
 - LightGBM reduces WAPE by 9.2% compared with the baseline.
 - Average WAPE over the 4 validation windows: baseline 15.78%, LightGBM 14.35%.
 - 80% prediction interval: 82.6% of actual sales fall inside it.
-- Batch scoring of one full 16-day forecast (28,512 rows): about 11,000 records per second
-  (median of 5 runs on a 2-core machine; run `python -m serving.benchmark` to measure on your computer).
+- Batch scoring of one full 16-day forecast (28,512 rows): 5.4 seconds, about 5,250 records per second
+  (median of 5 runs on a Windows 10 laptop with 4 CPU cores; run `python -m serving.benchmark` to measure on your computer).
 
 ## Project structure
 
@@ -107,14 +107,14 @@ The trained models are already in `artifacts/`, so steps 4 to 6 also work withou
 
 | Step | Command | What it does | Time* |
 |---|---|---|---|
-| 1 | `python -m src.data_pipeline` | Checks the data, builds features, shows the splits | ~10 s |
-| 2 | `python -m src.train` | Rolling-window validation, chooses `num_leaves`, trains and saves the models | ~6 min |
-| 3 | `python -m src.evaluate` | Final test: MAE, WAPE and interval coverage | ~15 s |
-| 4 | `python -m serving.app --input data/test.csv --output data/predictions.csv` | Batch scoring of Kaggle's unseen 16 days | ~10 s |
-| 5 | `python -m serving.benchmark` | Measures records per second | ~1 min |
-| 6 | `python -m pytest tests -v` | Runs the 14 automatic tests | ~1 min |
+| 1 | `python -m src.data_pipeline` | Checks the data, builds features, shows the splits | ~30 s |
+| 2 | `python -m src.train` | Rolling-window validation, chooses `num_leaves`, trains and saves the models | ~10 min |
+| 3 | `python -m src.evaluate` | Final test: MAE, WAPE and interval coverage | ~30 s |
+| 4 | `python -m serving.app --input data/test.csv --output data/predictions.csv` | Batch scoring of Kaggle's unseen 16 days | ~15 s |
+| 5 | `python -m serving.benchmark` | Measures records per second | ~2 min |
+| 6 | `python -m pytest tests -v` | Runs the 14 automatic tests | ~1.5 min |
 
-\*Measured on a 2-core machine. Your times will be different.
+\*Measured on a Windows 10 laptop with 4 CPU cores. Your times will be different.
 
 ## 4. Batch scoring
 
